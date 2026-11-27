@@ -21,6 +21,9 @@ updated: 2026-11-27
 - **그대로 둔 것**: package `name`(`file-converter`) → 설정·스킨 저장소 `%AppData%\file-converter` 가 그대로라 이름을 바꿔도 이어진다. appId, 아이콘(글자 없음).
 - 버전 1.5.1 → **1.5.2**(package.json·package-lock).
 - **검증**: `npm run typecheck` 통과 · `npm test` **44 통과** · `npm run build` 통과. E2E(`test/e2e/full-regression.mjs`)는 미실행.
+- **전달·설치**: `npm run dist:win` → `바탕화면\seonghyun\File-Converter-Setup-1.5.2.exe`(367 MB, SHA `0c6f1037…`), 옛 `파일변환기-Setup-1.5.1.exe` 삭제. 이 PC: `파일 변환기 1.5.1`
+  (`D:\file-converter`) 제거 → `D:\File Converter`, 바로가기 `seonghyun\File Converter.lnk`. **함정**: electron-builder 인스톨러는 `/D=D:\File Converter` 를 공백에서 잘라
+  `D:\File` 에 깐다 → `HKCU\Software\<앱 GUID>\InstallLocation` 에 경로를 먼저 써 두고 `/S /currentuser` 로 설치(인스톨러가 이 값을 기본 폴더로 쓴다).
 
 ## 2026-09-21 (세션 9-c) — AI 배경 제거 라이브러리 1.4.5 정확 고정 (v1.5.1)
 
