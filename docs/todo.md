@@ -38,7 +38,7 @@ pdfguru 파리티 전체가 새 프로젝트로 승계됨 (session-log 세션 5,
 
 ## P2 — v1.4.0 사용자 확인 대기 (2026-09-21)
 
-- [ ] v1.5.2(설치 이름 File Converter) 설치 확인 — `D:\File Converter`, 바로가기·시작 메뉴·창 제목 (2026-11-27)
+- [ ] v1.5.3(설치 이름·파일 설명 File Converter) 설치 확인 — `D:\File Converter`, 바로가기·시작 메뉴·창 제목·작업 관리자 이름 (2026-11-27)
 - **클래식 UI 체감 확인**: 12px 밀도가 고해상도 모니터에서 작게 느껴지면 `styles/tokens.ts` 의 `font.*`·`size.*` 만 한 단계 올린다(ADR-0007).
 - 자체 타이틀바(frame:false)에서 창 끌기·더블클릭 최대화·Windows 스냅 동작 실기기 확인.
 

@@ -11,6 +11,16 @@ updated: 2026-11-27
 
 ---
 
+## 2026-11-27 (2) — exe 파일 설명도 File Converter (v1.5.3)
+
+- **요청**: 파일 변환기는 이제 File Converter 로 — 남은 한글 이름까지 바꾸고 다시 설치.
+- **원인**: electron-builder 는 `package.json` `description` 을 exe 의 **파일 설명(FileDescription)** 으로 넣는다 — 작업 관리자 등에 앱 이름처럼 보이는 값이
+  "PDF·이미지 파일 변환기 — 오프라인 데스크톱 앱 (…)" 이었다(1.5.2 설치본에서 확인).
+- **수정**: `description` → `File Converter`(긴 설명은 README 에 이미 있음), 라이선스 머리글 `File Converter`(BOM 유지). 버전 1.5.2 → **1.5.3**(package.json·package-lock·CLAUDE.md).
+- **검증**: `npm run typecheck` 통과 · `npm test` **44 통과** · `npm run build`(dist:win 안에서) 통과.
+- **전달·설치**: `바탕화면\seonghyun\File-Converter-Setup-1.5.3.exe`(367 MB, SHA `9999d8a9…`), 1.5.2 인스톨러 삭제. 이 PC: 1.5.2 제거·폴더 삭제 → `D:\File Converter` 에
+  1.5.3 설치(InstallLocation 선기록 방식), exe 파일 설명 `File Converter` 확인, 바로가기 `seonghyun\File Converter.lnk`.
+
 ## 2026-11-27 — 설치 표시 이름 File Converter 로 (v1.5.2)
 
 - **요청**: 설치형 앱 이름 규칙 통일 — 설치 바이너리는 `File Converter`·`Remote Assist` 처럼 띄어쓴 영문 단어, 프로젝트·서버 이름은 `pdf-editor-live`·`sh-form-designer`
