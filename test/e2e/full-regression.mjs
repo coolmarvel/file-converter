@@ -145,7 +145,7 @@ async function launch() {
   }, OUT)
   const page = await app.firstWindow()
   await page.waitForLoadState('domcontentloaded')
-  await page.getByText('파일 변환기').first().waitFor({ timeout: 15000 })
+  await page.getByText('File Converter').first().waitFor({ timeout: 15000 })
   return { app, page }
 }
 
@@ -524,7 +524,7 @@ async function groupE() {
       for (const n of ['최소화', '최대화', '닫기']) assert((await page.getByRole('button', { name: n }).count()) === 1, `${n} 버튼 없음`)
       assert((await page.locator('[role="menubar"] > [role="menuitem"]').count()) === 6, '메뉴 6개 아님')
       await page.getByRole('menuitem', { name: '도움말(H)' }).click()
-      await page.getByText('파일 변환기 정보').click()
+      await page.getByText('File Converter 정보').click()
       await page
         .getByText(/Compositor/)
         .first()

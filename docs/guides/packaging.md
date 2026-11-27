@@ -40,7 +40,7 @@ Windows/macOS 설치 파일을 만드는 규칙의 SSOT. 자매 프로젝트 `~/
 ## Windows (현재 사용 중)
 
 - 명령: `npm run dist:win` (WSL에서 Wine 필요. Wine 없이 확인은 `npm run pack:win`)
-- 산출물: `release/파일변환기-Setup-<version>.exe`
+- 산출물: `release/File-Converter-Setup-<version>.exe`
 - 설정: `package.json`의 `build.win`/`build.nsis`. App ID: `xyz.chungmu.fileconverter`
 - 구운 뒤 사용자 데스크톱(`/mnt/c/Users/user/Desktop`)에 복사하고 옛 버전 exe는 지운다 (CLAUDE.md 자동 규칙).
 
@@ -54,7 +54,7 @@ pdf-editor에서 확립된 규칙. 아키텍처 2종을 각각 굽는다:
   - `npm run dist:mac:arm64` — Apple Silicon(M1~M4)용
   - `npm run dist:mac:x64` — Intel Mac용 (**`x64` = `x86_64` = `amd64`** — 별도 amd64 파일명을 만들지 않고
     Electron Builder 표준 명칭 `x64`로 통일)
-- 산출물: `release/파일변환기-<version>-arm64.dmg` / `release/파일변환기-<version>-x64.dmg`
+- 산출물: `release/File Converter-<version>-arm64.dmg` / `release/File Converter-<version>-x64.dmg`
 
 ### ⚠️ 한글 내부 이름 크래시 (pdf-editor 2026-07-09 사고 — 반드시 준수)
 
@@ -62,11 +62,12 @@ macOS 번들의 **내부 이름은 반드시 ASCII**로 유지한다. pdf-editor
 이름까지 한글로 만들자 시작 즉시 `EXC_BREAKPOINT(SIGTRAP)` / `CrBrowserMain` V8 스택 크래시 발생.
 내부 이름을 ASCII로 통일하니 정상. **외부 `.app` 폴더명만 한글인 것은 안전.**
 
-이 프로젝트는 `productName`이 한글 `파일 변환기`이므로 맥 빌드 시 아래처럼 분리해야 한다:
+이 프로젝트의 `productName`은 1.5.2 부터 ASCII `File Converter`(설치 앱 이름 규칙, 2026-11-27)라 이 분리는 필요 없다.
+1.5.1 이하처럼 한글 이름을 다시 쓰게 되면 아래처럼 분리한다:
 
 - `CFBundleName` / `CFBundleExecutable` / Helper 이름: `FileConverter` (ASCII)
-- `CFBundleDisplayName`(Finder 표시): `파일 변환기`
-- 외부 `.app` 폴더명: `파일 변환기.app`
+- `CFBundleDisplayName`(Finder 표시): 표시 이름
+- 외부 `.app` 폴더명: `<표시 이름>.app`
 
 ### 서명
 

@@ -1,6 +1,6 @@
 {
   "name": "file-converter",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "PDF·이미지 파일 변환기 — 오프라인 데스크톱 앱 (여러 파일 드롭 → 변환 대상 감지 → 미리보기 → 변환). PDF 편집은 pdf-editor, DICOM은 전용 변환기 프로젝트 담당",
   "author": "이성현",
   "license": "UNLICENSED",
@@ -53,7 +53,7 @@
   },
   "build": {
     "appId": "xyz.chungmu.fileconverter",
-    "productName": "파일 변환기",
+    "productName": "File Converter",
     "copyright": "Copyright © 2026 이성현",
     "directories": {
       "output": "release"
@@ -82,12 +82,12 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "파일 변환기",
+      "shortcutName": "File Converter",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",
       "license": "build/license.txt",
-      "artifactName": "파일변환기-Setup-${version}.${ext}"
+      "artifactName": "File-Converter-Setup-${version}.${ext}"
     },
     "mac": {
       "target": "dmg",

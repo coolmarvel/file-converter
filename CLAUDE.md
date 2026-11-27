@@ -1,4 +1,4 @@
-# CLAUDE.md — 파일 변환기 작업 가이드
+# CLAUDE.md — File Converter 작업 가이드
 
 이 파일은 **세션이 바뀌어도 맥락을 즉시 복구**하기 위한 진입점이다. Claude Code는 세션 시작 시
 이 파일을 자동으로 읽는다. 아래 "부팅 프로토콜"이 나머지 상태 파일까지 로드하도록 지시한다.
@@ -25,10 +25,10 @@
    ```bash
    npm run dist:win
    V=$(node -p "require('./package.json').version")
-   rm -f /mnt/c/Users/user/Desktop/파일변환기-Setup-*.exe   # 옛 버전 정리
-   cp "release/파일변환기-Setup-$V.exe" "/mnt/c/Users/user/Desktop/"
+   rm -f /mnt/c/Users/user/Desktop/seonghyun/File-Converter-Setup-*.exe /mnt/c/Users/user/Desktop/seonghyun/파일변환기-Setup-*.exe   # 옛 버전 정리
+   cp "release/File-Converter-Setup-$V.exe" "/mnt/c/Users/user/Desktop/seonghyun/"
    ```
-   (WSL에 wine 있음. 데스크톱 = `/mnt/c/Users/user/Desktop`. 파일명은 version을 따라감. 옛 버전 exe는 데스크톱에서 지워 혼동 방지.)
+   (WSL에 wine 있음. 전달 위치 = 바탕화면 `seonghyun` 폴더. 파일명은 version을 따라감. 옛 버전 exe는 데스크톱에서 지워 혼동 방지.)
 5. 사용자에게 "vX.Y.Z 인스톨러를 바탕화면에 구웠으니 설치·테스트 후 스크린샷 달라"고 알린다.
 
 ## 버전 정책 (semver `MAJOR.MINOR.PATCH`, 매 변경마다 올림)
@@ -38,7 +38,7 @@
 - **PATCH**(1.0.**X**) — **기본값**. 수정/기능 하나 반영할 때마다 +1 (1.0.0 → 1.0.1 → 1.0.2 …).
 - **MINOR**(1.**X**.0) — 큰 기능 묶음을 한 번에 낼 때(판단). PATCH는 0으로.
 - **MAJOR**(**X**.0.0) — 대규모 재설계/호환 깨짐. 사용자와 상의.
-- 현재: **1.5.1** (2026-09-21 AI 배경 제거 1.4.5 정확 고정). 이전: **1.5.0** (2026-09-21 Compositor 2차 이식 — 원근 보정·효과·필터·내용 인식·채널 보정·클립보드. 단위 44·E2E 41 통과 — 설치 확인 대기).
+- 현재: **1.5.2** (2026-11-27 표시 이름 File Converter). 이전: **1.5.1** (2026-09-21 AI 배경 제거 1.4.5 정확 고정), **1.5.0** (2026-09-21 Compositor 2차 이식 — 원근 보정·효과·필터·내용 인식·채널 보정·클립보드. 단위 44·E2E 41 통과 — 설치 확인 대기).
 - ~~pdfguru 편집기 전체 구현 로드맵~~ → **2026-07-08 새 프로젝트 `/home/jace/pdf-editor` 로 분리·승계**
   (session-log 세션 5 참조). 이 프로젝트는 변환기로 유지, PDF 편집 요청은 pdf-editor에서 작업.
 - 매번 `package.json` version 올리고 → 인스톨러 파일명·changelog·session-log에 반영.
@@ -86,7 +86,7 @@ npm run format       # Prettier (printWidth 200, 세미콜론 없음, 작은따�
 #   ⚠️ npm i -D 등 다른 설치를 하면 --no-save playwright 가 지워진다 → 다시 설치
 
 # 인스톨러 굽기 (WSL에서 윈도우 NSIS 설치기 = Wine 필요)
-npm run dist:win     # → release/파일변환기-Setup-<version>.exe
+npm run dist:win     # → release/File-Converter-Setup-<version>.exe
 # Wine 없이 확인: npm run pack:win → release/win-unpacked/ 폴더
 ```
 

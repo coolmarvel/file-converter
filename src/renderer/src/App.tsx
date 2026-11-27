@@ -759,7 +759,7 @@ export default function App(): JSX.Element {
         }))
       ]
     },
-    { label: '도움말(H)', items: [{ label: '파일 변환기 정보', onClick: () => setDialog('about') }] }
+    { label: '도움말(H)', items: [{ label: 'File Converter 정보', onClick: () => setDialog('about') }] }
   ]
 
   // ── 단축키 (메뉴 표기와 1:1) ──

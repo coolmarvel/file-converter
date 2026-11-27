@@ -15,7 +15,7 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
   return (
     <ClassicDialog
       open={open}
-      title="파일 변환기 정보"
+      title="File Converter 정보"
       onClose={onClose}
       onEnter={onClose}
       width={460}
@@ -28,7 +28,7 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       <Box sx={{ display: 'flex', gap: `${space.lg}px`, alignItems: 'center' }}>
         <Box component="img" src={appIconUrl} alt="" sx={{ width: 48, height: 48 }} />
         <Box>
-          <Box sx={{ fontSize: font.xl, fontWeight: font.bold }}>파일 변환기 {version && `v${version}`}</Box>
+          <Box sx={{ fontSize: font.xl, fontWeight: font.bold }}>File Converter {version && `v${version}`}</Box>
           <Box sx={{ color: color.textSecondary }}>PDF · 이미지 오프라인 변환기</Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: `${space.sm}px`, mt: `${space.xs}px` }}>
             제작 이성현 © 2026

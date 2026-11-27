@@ -84,7 +84,7 @@ export default function TitleBar({ subtitle }: { subtitle?: string }): JSX.Eleme
       <Box component="img" src={appIconUrl} alt="" sx={{ width: size.icon, height: size.icon, mx: `${space.base}px` }} />
       <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'baseline', gap: `${space.base}px`, overflow: 'hidden' }}>
         <Box component="span" sx={{ fontSize: font.md, fontWeight: font.bold, whiteSpace: 'nowrap', color: color.text }}>
-          파일 변환기
+          File Converter
         </Box>
         {subtitle && (
           <Box component="span" sx={{ fontSize: font.md, color: color.textSecondary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

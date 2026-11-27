@@ -1,7 +1,7 @@
 ---
 title: 세션 진행 로그
 created: 2026-07-07
-updated: 2026-09-21
+updated: 2026-11-27
 ---
 
 # 세션 진행 로그
@@ -10,6 +10,17 @@ updated: 2026-09-21
 > 새 세션은 이 파일부터 읽는다. 세션마다 최상단에 블록을 추가한다. 형식: 날짜 / 한 일 / 현재 상태 / 다음.
 
 ---
+
+## 2026-11-27 — 설치 표시 이름 File Converter 로 (v1.5.2)
+
+- **요청**: 설치형 앱 이름 규칙 통일 — 설치 바이너리는 `File Converter`·`Remote Assist` 처럼 띄어쓴 영문 단어, 프로젝트·서버 이름은 `pdf-editor-live`·`sh-form-designer`
+  처럼 kebab-case. 이 PC 설치본은 이전 것(`D:\file-converter`)을 지우고 `D:\File Converter` 로 새로 설치.
+- **수정**: `파일 변환기` → `File Converter` — `package.json` `productName`·NSIS `shortcutName`·인스톨러 파일 `File-Converter-Setup-<판>.exe`, 창 제목(`main/index.ts`·
+  `index.html`·`TitleBar`), [도움말 > File Converter 정보], 라이선스 머리글(BOM 유지), E2E 문구(`test/e2e/full-regression.mjs`), CLAUDE·AGENTS·README·packaging
+  (전달 위치 바탕화면 `seonghyun` 폴더, 맥 한글 이름 분리 안내는 이제 불필요 표시).
+- **그대로 둔 것**: package `name`(`file-converter`) → 설정·스킨 저장소 `%AppData%\file-converter` 가 그대로라 이름을 바꿔도 이어진다. appId, 아이콘(글자 없음).
+- 버전 1.5.1 → **1.5.2**(package.json·package-lock).
+- **검증**: `npm run typecheck` 통과 · `npm test` **44 통과** · `npm run build` 통과. E2E(`test/e2e/full-regression.mjs`)는 미실행.
 
 ## 2026-09-21 (세션 9-c) — AI 배경 제거 라이브러리 1.4.5 정확 고정 (v1.5.1)
 

@@ -1,4 +1,4 @@
-# 파일 변환기 (file-converter)
+# File Converter (file-converter)
 
 PDF·이미지를 오프라인에서 상호 변환하는 데스크톱 앱. 여러 파일을 끌어다 놓으면
 종류를 자동 감지하고, 가능한 변환 대상만 보여주며, 미리보기 후 변환·저장한다.
@@ -54,7 +54,7 @@ npm run typecheck    # 타입 검사 (node/web 양쪽)
 npm test             # core 로직 테스트
 
 npm run pack:win     # 폴더형 빌드 (Wine 불필요) → release/win-unpacked/
-npm run dist:win     # 윈도우 NSIS 설치기 → release/파일변환기-Setup-*.exe  (WSL에선 Wine 필요)
+npm run dist:win     # 윈도우 NSIS 설치기 → release/File-Converter-Setup-*.exe  (WSL에선 Wine 필요)
 ```
 
 > WSL에서 `dist:win`은 work-report-analyzer와 동일하게 Wine이 필요하다. Wine 없이 확인하려면

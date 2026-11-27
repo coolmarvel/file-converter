@@ -25,7 +25,7 @@ function createWindow(): void {
     frame: false,
     backgroundColor: '#f5f6f8',
     autoHideMenuBar: true,
-    title: '파일 변환기',
+    title: 'File Converter',
     icon: app.isPackaged ? join(process.resourcesPath, 'icon.png') : join(__dirname, '../../build/icon.png'),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
