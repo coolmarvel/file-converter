@@ -32,6 +32,9 @@ updated: 2026-12-01
 - **검증**: `npm run typecheck` 통과 · `npm test` **52 통과**(+8) · `npm run build` · `npm run format:check` 통과 · 실제 앱 E2E `test/e2e/full-regression.mjs`(Xvfb) **41/41**
   (첫 실행은 F3 이 상태 줄 `→ 108×108px` 를 찾다 실패하고 F4~F6 이 그 여파로 실패 → 정규식을 `출력 108×108px` 로 고쳐 다시 41/41). 남은 Electron 프로세스 없음.
   빈 화면·파일 2개·보정 대화상자 스크린샷으로 회색 크롬·두 색 아이콘·탭 확인.
+- **커밋·푸시**(사용자 지시로 에이전트가 수행): `6dfc25b` → origin/main.
+- **전달**: `npm run dist:win` → `바탕화면\seonghyun\File-Converter-Setup-1.5.4.exe`(367 MB, SHA-256 `9fba26ad…`, 복사본 일치), 1.5.3 인스톨러 삭제(옛 `파일변환기-Setup-*` 없음).
+  이 PC 재설치는 하지 않았다(사용자가 설치 후 확인 - todo P2).
 
 ## 2026-11-27 (2) — exe 파일 설명도 File Converter (v1.5.3)
 
