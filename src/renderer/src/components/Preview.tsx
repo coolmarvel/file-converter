@@ -2,17 +2,13 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useSta
 import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import Button from '@mui/material/Button'
-import RemoveRounded from '@mui/icons-material/RemoveRounded'
-import AddRounded from '@mui/icons-material/AddRounded'
-import ChevronLeftRounded from '@mui/icons-material/ChevronLeftRounded'
-import ChevronRightRounded from '@mui/icons-material/ChevronRightRounded'
-import GridOnRounded from '@mui/icons-material/GridOnRounded'
 import { Adjustments, hasAdjust, applyAdjustments, CanvasSizeOptions, changesCanvas, canvasTarget, anchorOffset } from '@core/index'
 import type { PdfHandle } from '../convert/pdf' // 런타임(pdf.js)은 PDF 소스일 때만 지연 로딩
 import { bytesToUrl, targetSize, ResizeOpts, Transform, CropRect, hasCrop, loadImageFromUrl, removeWhitePixels } from '../convert/image'
 import { WatermarkOpts } from '../watermark/model'
 import { WatermarkOverlay } from './WatermarkOverlay'
 import { ui } from '../theme'
+import { Ico, Glyph } from './icons'
 
 const { color, chrome, size, space, font, surface } = ui
 const pct = (v: number): string => `${v * 100}%`
@@ -575,13 +571,13 @@ export const Preview = forwardRef<PreviewHandle, PreviewProps>(function Preview(
         }}
       >
         <IconButton onClick={() => stepZoom(-1)} disabled={scale <= MIN_SCALE} aria-label="축소" title="축소 (Ctrl+-)">
-          <RemoveRounded />
+          <Ico.zoomOut />
         </IconButton>
         <Box className="tnum" sx={{ minWidth: 44, textAlign: 'center', fontSize: font.md }}>
           {Math.round(scale * 100)}%
         </Box>
         <IconButton onClick={() => stepZoom(1)} disabled={scale >= MAX_SCALE} aria-label="확대" title="확대 (Ctrl+=)">
-          <AddRounded />
+          <Ico.zoomIn />
         </IconButton>
         <Button variant="outlined" onClick={() => setZoom(null)} sx={{ height: size.ctlSm, px: `${space.base}px` }} title="화면에 맞춤 (Ctrl+0)">
           맞춤
@@ -589,20 +585,25 @@ export const Preview = forwardRef<PreviewHandle, PreviewProps>(function Preview(
         <Button variant="outlined" onClick={() => setZoom(1)} sx={{ height: size.ctlSm, px: `${space.base}px` }} title="실제 크기 100% (Ctrl+1)">
           100%
         </Button>
-        <IconButton onClick={() => setGrid((g) => !g)} aria-pressed={grid} title={`픽셀 그리드 (${GRID_FROM * 100}% 이상에서 표시)`} sx={grid ? { color: color.accent } : undefined}>
-          <GridOnRounded />
+        <IconButton
+          onClick={() => setGrid((g) => !g)}
+          aria-pressed={grid}
+          title={`픽셀 그리드 (${GRID_FROM * 100}% 이상에서 표시)`}
+          sx={grid ? { background: surface.pressed, borderColor: chrome.toolbarEdge } : undefined}
+        >
+          <Ico.grid />
         </IconButton>
         <Box sx={{ flex: 1 }} />
         {count > 1 && (
           <>
             <IconButton disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))} aria-label="이전 페이지" title="이전 페이지 (PageUp)">
-              <ChevronLeftRounded />
+              <Glyph.caretLeft />
             </IconButton>
             <Box className="tnum" sx={{ minWidth: 56, textAlign: 'center' }}>
               {page + 1} / {count}
             </Box>
             <IconButton disabled={page >= count - 1} onClick={() => setPage((p) => Math.min(count - 1, p + 1))} aria-label="다음 페이지" title="다음 페이지 (PageDown)">
-              <ChevronRightRounded />
+              <Glyph.caretRight />
             </IconButton>
           </>
         )}

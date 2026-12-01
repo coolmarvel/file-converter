@@ -2,14 +2,11 @@ import { memo } from 'react'
 import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import Button from '@mui/material/Button'
-import CloseRounded from '@mui/icons-material/CloseRounded'
-import KeyboardArrowUpRounded from '@mui/icons-material/KeyboardArrowUpRounded'
-import KeyboardArrowDownRounded from '@mui/icons-material/KeyboardArrowDownRounded'
-import AddRounded from '@mui/icons-material/AddRounded'
 import { FORMATS } from '@core/index'
 import { AppFile } from '../types'
 import { humanSize } from '../util/format'
 import { ui } from '../theme'
+import { Ico, Glyph } from './icons'
 
 const { color, chrome, size, space, font, surface } = ui
 
@@ -24,15 +21,15 @@ interface RowProps {
   onMove: (id: string, dir: -1 | 1) => void
 }
 
-/** 파일 목록 한 행 (34px) — 선택 행은 accent 채움 + 흰 글자 (클래식 목록 선택) */
+/** 파일 목록 한 행 (34px) — 선택 행은 accent-subtle 면 + 진한 글자 그대로 (DESIGN.md §4.7) */
 const FileRow = memo(function FileRow({ file, index, active, canMoveUp, canMoveDown, onSelect, onRemove, onMove }: RowProps): JSX.Element {
   const info = FORMATS[file.srcKind ?? file.kind] // HEIC/TIFF는 원래 포맷으로 배지 표시
   const stop = (fn: () => void) => (e: React.MouseEvent) => {
     e.stopPropagation()
     fn()
   }
-  const fg = active ? color.textOnAccent : color.text
-  const sub = active ? color.textOnAccent : color.textSecondary
+  const fg = color.text
+  const sub = color.textSecondary
   const btnSx = { width: 16, height: 14, color: sub, '&:hover': { bgcolor: color.canvas, color: color.text } }
   return (
     <Box
@@ -46,17 +43,17 @@ const FileRow = memo(function FileRow({ file, index, active, canMoveUp, canMoveD
         gap: `${space.md}px`,
         px: `${space.sm}px`,
         borderBottom: `1px solid ${color.border}`,
-        bgcolor: active ? color.accent : 'transparent',
+        bgcolor: active ? color.accentSubtle : 'transparent',
         color: fg,
-        '&:hover': { bgcolor: active ? color.accent : color.hover }
+        '&:hover': { bgcolor: active ? color.accentSubtleHover : color.hover }
       }}
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
         <IconButton disabled={!canMoveUp} onClick={stop(() => onMove(file.id, -1))} aria-label="위로" sx={btnSx}>
-          <KeyboardArrowUpRounded sx={{ fontSize: '14px !important' }} />
+          <Glyph.caretUp size={14} viewBox="1 1 14 14" />
         </IconButton>
         <IconButton disabled={!canMoveDown} onClick={stop(() => onMove(file.id, 1))} aria-label="아래로" sx={btnSx}>
-          <KeyboardArrowDownRounded sx={{ fontSize: '14px !important' }} />
+          <Glyph.caretDown size={14} viewBox="1 1 14 14" />
         </IconButton>
       </Box>
       <Box className="tnum" sx={{ width: 16, fontSize: font.xs, color: sub, textAlign: 'right', flexShrink: 0 }}>
@@ -78,7 +75,7 @@ const FileRow = memo(function FileRow({ file, index, active, canMoveUp, canMoveD
         {file.previewUrl ? (
           <Box component="img" src={file.previewUrl} alt="" loading="lazy" decoding="async" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (
-          <Box component="span" sx={{ fontSize: 9, fontWeight: font.bold, color: color.textSecondary }}>
+          <Box component="span" sx={{ fontSize: 10, fontWeight: font.bold, color: color.textSecondary }}>
             {info.label}
           </Box>
         )}
@@ -91,8 +88,13 @@ const FileRow = memo(function FileRow({ file, index, active, canMoveUp, canMoveD
           {info.label} · {humanSize(file.size)}
         </Box>
       </Box>
-      <IconButton onClick={stop(() => onRemove(file.id))} aria-label="제거" title="제거" sx={{ flexShrink: 0, color: sub }}>
-        <CloseRounded />
+      <IconButton
+        onClick={stop(() => onRemove(file.id))}
+        aria-label="제거"
+        title="제거"
+        sx={{ flexShrink: 0, color: sub, '&:hover': { bgcolor: color.danger, borderColor: color.danger, color: color.textOnAccent } }}
+      >
+        <Glyph.close />
       </IconButton>
     </Box>
   )
@@ -137,7 +139,7 @@ export default function FileSidebar(p: FileSidebarProps): JSX.Element {
           ({p.files.length})
         </Box>
         <Box sx={{ flex: 1 }} />
-        <Button variant="outlined" startIcon={<AddRounded />} onClick={p.onAddFiles} sx={{ height: size.ctlSm, px: `${space.base}px` }}>
+        <Button variant="outlined" startIcon={<Ico.add />} onClick={p.onAddFiles} sx={{ height: size.ctlSm, px: `${space.base}px` }}>
           추가
         </Button>
       </Box>

@@ -94,7 +94,7 @@ export default function PerspectiveDialog({
   return (
     <ClassicDialog
       open
-      title={`원근 보정 · 기울기 — ${fileName}`}
+      title={`원근 보정 · 기울기 - ${fileName}`}
       onClose={onClose}
       onEnter={apply}
       width={860}

@@ -4,8 +4,8 @@ import ButtonBase from '@mui/material/ButtonBase'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Divider from '@mui/material/Divider'
-import CheckRounded from '@mui/icons-material/CheckRounded'
 import { ui } from '../../theme'
+import { Glyph } from '../icons'
 
 const { color, chrome, size, space, font, surface } = ui
 
@@ -125,7 +125,7 @@ export default function MenuBar({ menus }: { menus: MenuDef[] }): JSX.Element {
               }}
               sx={{ gap: `${space.base}px`, pl: `${space.xs}px` }}
             >
-              <Box sx={{ width: size.icon, display: 'flex', justifyContent: 'center' }}>{it.checked && <CheckRounded sx={{ fontSize: 14 }} />}</Box>
+              <Box sx={{ width: size.icon, display: 'flex', justifyContent: 'center' }}>{it.checked && <Glyph.check />}</Box>
               <Box sx={{ flex: 1 }}>{it.label}</Box>
               {it.shortcut && (
                 <Box component="span" sx={{ fontSize: font.xs, opacity: 0.75, pl: `${space.xl}px` }}>

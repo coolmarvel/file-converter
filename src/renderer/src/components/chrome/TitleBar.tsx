@@ -58,7 +58,7 @@ export default function TitleBar({ subtitle }: { subtitle?: string }): JSX.Eleme
         width: 40,
         height: '100%',
         color: color.textSecondary,
-        '&:hover': kind === 'close' ? { bgcolor: color.danger, color: color.textOnAccent } : { bgcolor: chrome.toolbarLight, color: color.text },
+        '&:hover': kind === 'close' ? { bgcolor: color.danger, color: color.textOnAccent } : { bgcolor: chrome.toolbarFace, color: color.text },
         '&:active': kind === 'close' ? { bgcolor: color.accentPressed } : { background: surface.pressed },
         '&.Mui-focusVisible': { outline: `1px dotted ${color.text}`, outlineOffset: '-3px' }
       }}
@@ -88,7 +88,7 @@ export default function TitleBar({ subtitle }: { subtitle?: string }): JSX.Eleme
         </Box>
         {subtitle && (
           <Box component="span" sx={{ fontSize: font.md, color: color.textSecondary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            — {subtitle}
+            - {subtitle}
           </Box>
         )}
       </Box>

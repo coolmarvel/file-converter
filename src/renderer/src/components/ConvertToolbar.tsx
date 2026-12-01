@@ -1,31 +1,20 @@
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import UploadFileOutlined from '@mui/icons-material/UploadFileOutlined'
-import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined'
-import UndoRounded from '@mui/icons-material/UndoRounded'
-import RedoRounded from '@mui/icons-material/RedoRounded'
-import PictureAsPdfRounded from '@mui/icons-material/PictureAsPdfRounded'
-import ImageOutlined from '@mui/icons-material/ImageOutlined'
-import PhotoOutlined from '@mui/icons-material/PhotoOutlined'
-import CollectionsOutlined from '@mui/icons-material/CollectionsOutlined'
-import InsertPhotoOutlined from '@mui/icons-material/InsertPhotoOutlined'
-import WebAssetRounded from '@mui/icons-material/WebAssetRounded'
-import PolylineOutlined from '@mui/icons-material/PolylineOutlined'
-import SaveAltRounded from '@mui/icons-material/SaveAltRounded'
 import { FileKind, FORMATS, ConversionTarget } from '@core/index'
 import { ToolButton, GDivider, Hint } from './bar'
 import { ui } from '../theme'
+import { Ico, Glyph } from './icons'
 
 const { color, chrome, size, space, font, surface } = ui
 
 const TARGET_ICONS: Partial<Record<FileKind, JSX.Element>> = {
-  pdf: <PictureAsPdfRounded />,
-  png: <ImageOutlined />,
-  jpeg: <PhotoOutlined />,
-  webp: <CollectionsOutlined />,
-  bmp: <InsertPhotoOutlined />,
-  ico: <WebAssetRounded />,
-  svg: <PolylineOutlined />
+  pdf: <Ico.pdf />,
+  png: <Ico.image />,
+  jpeg: <Ico.image />,
+  webp: <Ico.images />,
+  bmp: <Ico.image />,
+  ico: <Ico.appIcon />,
+  svg: <Ico.vector />
 }
 
 export interface ConvertToolbarProps {
@@ -64,32 +53,32 @@ export default function ConvertToolbar(p: ConvertToolbarProps): JSX.Element {
         gap: `${space.xs}px`,
         px: `${space.sm}px`,
         background: surface.toolbar,
-        borderBottom: `1px solid ${chrome.toolbarEdge}`,
+        borderBottom: `1px solid ${chrome.toolbarHairline}`,
         overflowX: 'auto',
         overflowY: 'hidden'
       }}
     >
-      <ToolButton icon={<ViewSidebarOutlined />} tooltip="파일 목록 보이기/숨기기" active={p.sidebarOpen} onClick={p.onToggleSidebar} />
-      <ToolButton icon={<UploadFileOutlined />} label="열기" tooltip="파일 추가 (Ctrl+O)" onClick={p.onAddFiles} />
+      <ToolButton icon={<Ico.sidebar />} tooltip="파일 목록 보이기/숨기기" active={p.sidebarOpen} onClick={p.onToggleSidebar} />
+      <ToolButton icon={<Ico.folderOpen />} label="열기" tooltip="파일 추가 (Ctrl+O)" onClick={p.onAddFiles} />
       <GDivider />
-      <ToolButton icon={<UndoRounded />} tooltip="실행취소 (Ctrl+Z)" disabled={!p.canUndo} onClick={p.onUndo} />
-      <ToolButton icon={<RedoRounded />} tooltip="다시실행 (Ctrl+Y)" disabled={!p.canRedo} onClick={p.onRedo} />
+      <ToolButton icon={<Ico.undo />} tooltip="실행취소 (Ctrl+Z)" disabled={!p.canUndo} onClick={p.onUndo} />
+      <ToolButton icon={<Ico.redo />} tooltip="다시실행 (Ctrl+Y)" disabled={!p.canRedo} onClick={p.onRedo} />
       <GDivider />
 
       {hasKind && (
         <Box component="span" sx={{ fontSize: font.md, color: color.textSecondary, px: `${space.sm}px`, whiteSpace: 'nowrap' }}>
-          {FORMATS[p.commonKind as FileKind].label} →
+          {FORMATS[p.commonKind as FileKind].label}에서
         </Box>
       )}
       {p.targets.map((t) => (
-        <ToolButton key={t.to} icon={TARGET_ICONS[t.to] ?? <ImageOutlined />} label={FORMATS[t.to].label} tooltip={t.label} active={p.target === t.to} onClick={() => p.onTarget(t.to)} />
+        <ToolButton key={t.to} icon={TARGET_ICONS[t.to] ?? <Ico.image />} label={FORMATS[t.to].label} tooltip={t.label} active={p.target === t.to} onClick={() => p.onTarget(t.to)} />
       ))}
       {p.commonKind === null && <Hint>파일을 추가하면 변환 대상이 나타납니다</Hint>}
-      {p.commonKind === 'mixed' && <Hint>같은 종류의 파일끼리만 함께 변환할 수 있습니다 — 종류가 섞여 있습니다</Hint>}
+      {p.commonKind === 'mixed' && <Hint>종류가 섞여 있습니다. 같은 종류의 파일끼리만 함께 변환할 수 있습니다.</Hint>}
       {hasKind && p.targets.length === 0 && <Hint>{FORMATS[p.commonKind as FileKind].label} 은(는) 변환 대상이 없습니다</Hint>}
 
       <Box sx={{ flex: 1 }} />
-      <Button variant="contained" startIcon={<SaveAltRounded />} disabled={p.busy || !p.target || p.fileCount === 0} onClick={p.onConvert} sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
+      <Button variant="contained" startIcon={<Glyph.download />} disabled={p.busy || !p.target || p.fileCount === 0} onClick={p.onConvert} sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
         {p.busy ? '변환 중…' : p.fileCount > 0 ? `${p.fileCount}개 변환 후 저장` : '변환 후 저장'}
       </Button>
     </Box>

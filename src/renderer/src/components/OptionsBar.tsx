@@ -5,21 +5,6 @@ import Button from '@mui/material/Button'
 import Select from '@mui/material/Select'
 import MenuItem from '@mui/material/MenuItem'
 import Popover from '@mui/material/Popover'
-import Rotate90DegreesCwRounded from '@mui/icons-material/Rotate90DegreesCwRounded'
-import Rotate90DegreesCcwRounded from '@mui/icons-material/Rotate90DegreesCcwRounded'
-import FlipRounded from '@mui/icons-material/FlipRounded'
-import FilterBAndWRounded from '@mui/icons-material/FilterBAndWRounded'
-import CropRounded from '@mui/icons-material/CropRounded'
-import CloseRounded from '@mui/icons-material/CloseRounded'
-import BrandingWatermarkOutlined from '@mui/icons-material/BrandingWatermarkOutlined'
-import TuneRounded from '@mui/icons-material/TuneRounded'
-import AspectRatioRounded from '@mui/icons-material/AspectRatioRounded'
-import CropFreeRounded from '@mui/icons-material/CropFreeRounded'
-import CallMergeRounded from '@mui/icons-material/CallMergeRounded'
-import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined'
-import BlurOnRounded from '@mui/icons-material/BlurOnRounded'
-import AutoAwesomeOutlined from '@mui/icons-material/AutoAwesomeOutlined'
-import DocumentScannerOutlined from '@mui/icons-material/DocumentScannerOutlined'
 import { FileKind, ConversionTarget, FORMATS, hasAdjust, Adjustments, CanvasSizeOptions, Filters, hasFilters, LayerEffects, hasEffects } from '@core/index'
 import { Transform, CropRect, hasCrop, supportsAlpha } from '../convert/image'
 import { BgOptions } from '../convert'
@@ -27,6 +12,7 @@ import { PdfToolRequest } from '../convert/pdftools'
 import { WatermarkOpts, WmLayout } from '../watermark/model'
 import { Group, GDivider, BarInput, PaletteControl, SliderControl, ToggleChip, IconToggle, IconBevel, Hint, selectSx } from './bar'
 import { ui } from '../theme'
+import { Ico, Glyph } from './icons'
 
 const { color, chrome, size, space, font, surface } = ui
 
@@ -103,7 +89,7 @@ function TransformControl({ tf, onTf }: { tf: Transform; onTf: (t: Transform) =>
   const turn = (dir: 1 | -1): void => onTf({ ...tf, rotate: ((((rotate + dir * 90) % 360) + 360) % 360) as Transform['rotate'] })
   return (
     <Group label="회전" tooltip="회전·반전 (변환 결과물에 적용)">
-      <IconBevel icon={<Rotate90DegreesCcwRounded />} tooltip="왼쪽으로 90° 회전" onClick={() => turn(-1)} />
+      <IconBevel icon={<Ico.rotateCcw />} tooltip="왼쪽으로 90° 회전" onClick={() => turn(-1)} />
       <Box
         component="span"
         className="tnum"
@@ -111,9 +97,9 @@ function TransformControl({ tf, onTf }: { tf: Transform; onTf: (t: Transform) =>
       >
         {rotate}°
       </Box>
-      <IconBevel icon={<Rotate90DegreesCwRounded />} tooltip="오른쪽으로 90° 회전" onClick={() => turn(1)} />
-      <IconToggle icon={<FlipRounded />} tooltip="좌우 반전" on={!!tf.flipH} onClick={() => onTf({ ...tf, flipH: !tf.flipH })} />
-      <IconToggle icon={<FlipRounded sx={{ transform: 'rotate(90deg)' }} />} tooltip="상하 반전" on={!!tf.flipV} onClick={() => onTf({ ...tf, flipV: !tf.flipV })} />
+      <IconBevel icon={<Ico.rotateCw />} tooltip="오른쪽으로 90° 회전" onClick={() => turn(1)} />
+      <IconToggle icon={<Ico.flipH />} tooltip="좌우 반전" on={!!tf.flipH} onClick={() => onTf({ ...tf, flipH: !tf.flipH })} />
+      <IconToggle icon={<Ico.flipV />} tooltip="상하 반전" on={!!tf.flipV} onClick={() => onTf({ ...tf, flipV: !tf.flipV })} />
     </Group>
   )
 }
@@ -148,7 +134,7 @@ function PdfToolsControl({ pdfCount, onRun }: { pdfCount: number; onRun: (req: P
     <Group label="PDF" tooltip="PDF 문서 정리 (변환과 별개로 바로 저장)">
       <Button
         variant="outlined"
-        startIcon={<CallMergeRounded />}
+        startIcon={<Ico.merge />}
         disabled={pdfCount < 2}
         onClick={() => onRun({ op: 'merge' })}
         title={pdfCount < 2 ? 'PDF를 2개 이상 추가하면 병합할 수 있습니다' : '목록 순서대로 하나의 PDF로 병합해 저장'}
@@ -272,13 +258,13 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
 
         {showResize && (
           <>
-            <Group label="크기" tooltip="출력 크기(px) — 비우면 원본 유지, 한쪽만 입력하면 비율 유지">
+            <Group label="크기" tooltip="출력 크기(px) - 비우면 원본 유지, 한쪽만 입력하면 비율 유지">
               <BarInput type="number" value={p.resizeW} onChange={p.onResizeW} placeholder="가로 자동" width={74} ariaLabel="출력 가로(px)" />
               <Box component="span" sx={{ color: color.textMuted }}>
                 ×
               </Box>
               <BarInput type="number" value={p.resizeH} onChange={p.onResizeH} placeholder="세로 자동" width={74} ariaLabel="출력 세로(px)" />
-              <IconBevel icon={<AspectRatioRounded />} tooltip="이미지 크기… (단위·해상도·비율 잠금) Ctrl+Alt+I" onClick={p.onOpenImageSize} />
+              <IconBevel icon={<Ico.resize />} tooltip="이미지 크기… (단위·해상도·비율 잠금) Ctrl+Alt+I" onClick={p.onOpenImageSize} />
               {p.dpi && (
                 <Box component="span" className="tnum" sx={{ fontSize: font.xs, color: color.textSecondary }}>
                   {Math.round(p.dpi)}dpi
@@ -286,9 +272,9 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
               )}
             </Group>
             <ToggleChip
-              icon={<CropFreeRounded />}
+              icon={<Ico.canvasSize />}
               label="캔버스"
-              tooltip="캔버스 크기… — 여백 추가·정사각 만들기 (Ctrl+Alt+C)"
+              tooltip="캔버스 크기… - 여백 추가·정사각 만들기 (Ctrl+Alt+C)"
               on={!!p.canvasSize}
               onClick={p.onOpenCanvasSize}
               disabled={!p.sourceIsImage && p.commonKind !== 'pdf'}
@@ -299,8 +285,8 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
 
         {showQuality && (
           <>
-            <SliderControl label="품질" tooltip="인코딩 품질 — 낮출수록 파일이 작아집니다" value={p.quality} min={10} max={100} step={1} format={(v) => `${v}%`} onChange={p.onQuality} />
-            <IconBevel icon={<VisibilityOutlined />} tooltip="내보내기 미리보기… — 실제 인코딩 결과와 용량 확인" onClick={p.onOpenExport} />
+            <SliderControl label="품질" tooltip="인코딩 품질 - 낮출수록 파일이 작아집니다" value={p.quality} min={10} max={100} step={1} format={(v) => `${v}%`} onChange={p.onQuality} />
+            <IconBevel icon={<Ico.eye />} tooltip="내보내기 미리보기… - 실제 인코딩 결과와 용량 확인" onClick={p.onOpenExport} />
             <GDivider />
           </>
         )}
@@ -308,40 +294,26 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
         {p.sourceIsImage && (
           <>
             <TransformControl tf={p.tf} onTf={p.onTf} />
-            <ToggleChip
-              icon={<FilterBAndWRounded />}
-              label="흑백"
-              tooltip="변환 결과물을 흑백(그레이스케일)으로"
-              on={!!p.tf.grayscale}
-              onClick={() => p.onTf({ ...p.tf, grayscale: !p.tf.grayscale })}
-            />
+            <ToggleChip icon={<Ico.grayscale />} label="흑백" tooltip="변환 결과물을 흑백(그레이스케일)으로" on={!!p.tf.grayscale} onClick={() => p.onTf({ ...p.tf, grayscale: !p.tf.grayscale })} />
             <GDivider />
           </>
         )}
 
         {p.sourceIsImage && (
-          <ToggleChip
-            icon={<DocumentScannerOutlined />}
-            label="펴기"
-            tooltip="원근 보정·기울기… — 비뚤게 찍은 문서·영수증을 반듯하게 (선택 파일마다, Ctrl+Shift+P)"
-            on={p.warped}
-            onClick={p.onOpenPerspective}
-          />
+          <ToggleChip icon={<Ico.scan />} label="펴기" tooltip="원근 보정·기울기… - 비뚤게 찍은 문서·영수증을 반듯하게 (선택 파일마다, Ctrl+Shift+P)" on={p.warped} onClick={p.onOpenPerspective} />
         )}
-        {imageOut && <ToggleChip icon={<TuneRounded />} label="보정" tooltip="보정… — 레벨·커브·노출·색조/채도·그레인·반전 (Ctrl+M)" on={hasAdjust(p.adjust)} onClick={p.onOpenAdjust} />}
-        {imageOut && <ToggleChip icon={<BlurOnRounded />} label="필터" tooltip="필터… — 가우시안·모션 블러·노이즈·렌즈 보정 (Ctrl+Shift+F)" on={hasFilters(p.filters)} onClick={p.onOpenFilters} />}
-        {imageOut && (
-          <ToggleChip icon={<AutoAwesomeOutlined />} label="효과" tooltip="효과… — 외곽선·그림자·색 덮기 (스티커 만들기, Ctrl+Shift+E)" on={hasEffects(p.effects)} onClick={p.onOpenEffects} />
-        )}
+        {imageOut && <ToggleChip icon={<Ico.tune />} label="보정" tooltip="보정… - 레벨·커브·노출·색조/채도·그레인·반전 (Ctrl+M)" on={hasAdjust(p.adjust)} onClick={p.onOpenAdjust} />}
+        {imageOut && <ToggleChip icon={<Ico.filter />} label="필터" tooltip="필터… - 가우시안·모션 블러·노이즈·렌즈 보정 (Ctrl+Shift+F)" on={hasFilters(p.filters)} onClick={p.onOpenFilters} />}
+        {imageOut && <ToggleChip icon={<Ico.sparkle />} label="효과" tooltip="효과… - 외곽선·그림자·색 덮기 (스티커 만들기, Ctrl+Shift+E)" on={hasEffects(p.effects)} onClick={p.onOpenEffects} />}
         {imageOut && <GDivider />}
 
         {(canWhite || canAi) && (
           <>
-            <Group label="배경" tooltip="배경 처리 — 미리보기에 즉시 반영">
+            <Group label="배경" tooltip="배경 처리 - 미리보기에 즉시 반영">
               <Select value={p.bg.mode} onChange={(e) => p.onBg({ ...p.bg, mode: e.target.value as BgOptions['mode'] })} sx={{ ...selectSx, minWidth: 110 }}>
                 <MenuItem value="none">원본 배경</MenuItem>
                 <MenuItem value="white" disabled={!canWhite}>
-                  흰색 → 투명{canWhite ? '' : ' (PNG·WebP 등 전용)'}
+                  흰색을 투명으로{canWhite ? '' : ' (PNG·WebP 등 전용)'}
                 </MenuItem>
                 <MenuItem value="ai" disabled={!canAi}>
                   AI 배경 제거
@@ -363,7 +335,7 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
               <>
                 <SliderControl
                   label="다듬기"
-                  tooltip="가장자리 다듬기 — 원본 경계에 마스크를 끌어붙여 머리카락·털을 살립니다 (0 = 끔)"
+                  tooltip="가장자리 다듬기 - 원본 경계에 마스크를 끌어붙여 머리카락·털을 살립니다 (0이면 끔)"
                   value={p.bg.matte.refine}
                   min={0}
                   max={40}
@@ -372,7 +344,7 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
                 />
                 <SliderControl
                   label="이동"
-                  tooltip="가장자리 이동 — 음수면 안쪽으로 줄여 배경색 테두리를 없앱니다"
+                  tooltip="가장자리 이동 - 음수면 안쪽으로 줄여 배경색 테두리를 없앱니다"
                   value={p.bg.matte.shift}
                   min={-20}
                   max={20}
@@ -381,7 +353,7 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
                 />
                 <SliderControl
                   label="대비"
-                  tooltip="매트 대비 — 반투명 뿌연 기운을 걷어 냅니다"
+                  tooltip="매트 대비 - 반투명 뿌연 기운을 걷어 냅니다"
                   value={p.bg.matte.contrast}
                   min={0}
                   max={100}
@@ -395,7 +367,7 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
         )}
 
         <ToggleChip
-          icon={<CropRounded />}
+          icon={<Ico.crop />}
           label={hasCrop(p.crop) ? `자르기 ${Math.round(p.crop.w * 100)}×${Math.round(p.crop.h * 100)}%` : '자르기'}
           tooltip="미리보기에서 드래그해 남길 영역을 지정 (Shift = 비율 고정, Alt = 가운데 기준 대칭) · C"
           on={p.cropMode || hasCrop(p.crop)}
@@ -420,7 +392,7 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
         )}
         {hasCrop(p.crop) && (
           <IconBevel
-            icon={<CloseRounded />}
+            icon={<Glyph.close />}
             tooltip="자르기 해제"
             onClick={() => {
               p.onCrop(null)
@@ -433,7 +405,7 @@ export default function OptionsBar(p: OptionsBarProps): JSX.Element {
         {p.target === 'svg' && <Hint>SVG 벡터화에는 워터마크·보정이 적용되지 않습니다.</Hint>}
         {imageOut && (
           <ToggleChip
-            icon={<BrandingWatermarkOutlined />}
+            icon={<Ico.watermark />}
             label="워터마크"
             tooltip="변환 결과물에 워터마크를 합성합니다 (미리보기에 실시간 표시)"
             on={p.wm.enabled}

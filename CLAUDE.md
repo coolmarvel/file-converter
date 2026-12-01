@@ -38,7 +38,7 @@
 - **PATCH**(1.0.**X**) — **기본값**. 수정/기능 하나 반영할 때마다 +1 (1.0.0 → 1.0.1 → 1.0.2 …).
 - **MINOR**(1.**X**.0) — 큰 기능 묶음을 한 번에 낼 때(판단). PATCH는 0으로.
 - **MAJOR**(**X**.0.0) — 대규모 재설계/호환 깨짐. 사용자와 상의.
-- 현재: **1.5.3** (2026-11-27 exe 파일 설명도 File Converter). 이전: **1.5.2** (2026-11-27 표시 이름 File Converter), **1.5.1** (2026-09-21 AI 배경 제거 1.4.5 정확 고정), **1.5.0** (2026-09-21 Compositor 2차 이식 — 원근 보정·효과·필터·내용 인식·채널 보정·클립보드. 단위 44·E2E 41 통과 — 설치 확인 대기).
+- 현재: **1.5.4** (2026-12-01 sh-design-system 0.1.3 적용 — 회색 크롬·맑은 고딕·두 색 아이콘). 이전: **1.5.3** (2026-11-27 exe 파일 설명도 File Converter), **1.5.2** (2026-11-27 표시 이름 File Converter), **1.5.1** (2026-09-21 AI 배경 제거 1.4.5 정확 고정), **1.5.0** (2026-09-21 Compositor 2차 이식 — 원근 보정·효과·필터·내용 인식·채널 보정·클립보드. 단위 44·E2E 41 통과 — 설치 확인 대기).
 - ~~pdfguru 편집기 전체 구현 로드맵~~ → **2026-07-08 새 프로젝트 `/home/jace/pdf-editor` 로 분리·승계**
   (session-log 세션 5 참조). 이 프로젝트는 변환기로 유지, PDF 편집 요청은 pdf-editor에서 작업.
 - 매번 `package.json` version 올리고 → 인스톨러 파일명·changelog·session-log에 반영.
@@ -93,8 +93,11 @@ npm run dist:win     # → release/File-Converter-Setup-<version>.exe
 ## 코드 지도 (수정 시 어디를 보나)
 
 - 화면 상태·흐름: `src/renderer/src/App.tsx` (상태·핸들러·**메뉴 정의·단축키** SSOT + 셸 레이아웃). undo/redo = `hooks/useHistory.ts`
-- **디자인 시스템(v1.4.0 클래식, ADR-0007 · `docs/guides/ui.md`)**: 토큰 SSOT `styles/tokens.ts`(→ :root CSS 변수) + `styles/base.css` +
-  `styles/skins.ts`(sh-web-editor 스킨 13종, 크롬 색 = `chrome.*` CSS 변수) + `theme.ts`(MUI 재스킨). 컴포넌트에 색·크기 리터럴 금지
+- **디자인 시스템(sh-design-system 0.1.3 `sh-classic`, 테마 `brand-compositor` — 계약 루트 `DESIGN.md`, ADR-0007·ADR-0009, 구현 위치 `docs/guides/ui.md`)**:
+  값은 `design-tokens/`(sh-ds 생성 파일, 직접 고치지 않음, `sh-ds.json`) → `styles/tokens.ts`(앱 이름으로 묶음, → :root CSS 변수) + `styles/base.css` +
+  `styles/skins.ts`(디자인 시스템 스킨 13종, 기본 회색, 크롬 색 = `chrome.*` CSS 변수) + `theme.ts`(MUI 재스킨) + `components/icons.tsx`(두 색 `Ico`·단색 `Glyph`, SH Compositor 와 같은 파일).
+  컴포넌트에 색·크기 리터럴 금지. 돋움·10px 미만 글자·`@mui/icons-material` 금지 — `test/design-system.test.ts` 가 잡는다. UI 문구에 em-dash·화살표 기호 금지(쉼표·하이픈으로).
+  디자인 시스템을 올릴 때 `node ~/sh-design-system/bin/sh-ds.mjs update` 후 `npm test`
 - 창 크롬: `components/chrome/{TitleBar,MenuBar,StatusBar}.tsx` (frame:false — main `win:*` IPC, preload `api.win`)
 - UI 조각: `components/` — `ConvertToolbar`(대상 버튼+변환 후 저장), `OptionsBar`(옵션 바, 넘치면 `»`), `bar.tsx`(공용 부품),
   `FileSidebar`, DropZone, `Preview`(어두운 뷰어·배율·픽셀 그리드·자르기·픽셀 패스), WatermarkOverlay,

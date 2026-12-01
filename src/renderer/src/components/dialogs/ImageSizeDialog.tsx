@@ -156,7 +156,7 @@ export default function ImageSizeDialog({
         <Box sx={{ fontSize: font.xs, color: color.textSecondary }}>
           {st.resample
             ? '픽셀을 다시 계산합니다. 크게 줄일 때는 2배씩 단계적으로 줄여 선명하게 만듭니다.'
-            : '인쇄 크기와 해상도만 바뀌고 픽셀은 그대로입니다. PNG·JPEG 파일과 이미지→PDF 페이지 크기에 반영됩니다.'}
+            : '인쇄 크기와 해상도만 바뀌고 픽셀은 그대로입니다. PNG·JPEG 파일과 이미지를 PDF로 바꿀 때의 페이지 크기에 반영됩니다.'}
         </Box>
       </GroupBox>
 

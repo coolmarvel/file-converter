@@ -1,9 +1,9 @@
 import { useRef, useState, DragEvent } from 'react'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import UploadFileOutlined from '@mui/icons-material/UploadFileOutlined'
 import { ACCEPT_ATTR } from '../util/accept'
 import { ui } from '../theme'
+import { Ico } from './icons'
 
 const { color, space, font } = ui
 
@@ -41,7 +41,8 @@ export function DropZone({ onFiles }: { onFiles: (files: File[]) => void }): JSX
         bgcolor: over ? color.accentSubtle : color.canvas
       }}
     >
-      <UploadFileOutlined sx={{ fontSize: 32, color: over ? color.accent : color.textMuted }} />
+      {/* 큰 아이콘 = 같은 16 그림의 2배 (정수 배율, DESIGN.md §7) */}
+      <Ico.folderOpen size={32} />
       <Box sx={{ fontSize: font.lg, fontWeight: font.bold }}>파일을 여기에 끌어다 놓거나 클릭해서 추가하세요</Box>
       <Box sx={{ color: color.textSecondary, lineHeight: font.lhNormal }}>
         PDF · PNG · JPEG · WebP · BMP · GIF · SVG · AVIF · HEIC · TIFF · ICO
@@ -50,7 +51,7 @@ export function DropZone({ onFiles }: { onFiles: (files: File[]) => void }): JSX
       </Box>
       <Button
         variant="outlined"
-        startIcon={<UploadFileOutlined />}
+        startIcon={<Ico.folderOpen />}
         onClick={(e) => {
           e.stopPropagation()
           inputRef.current?.click()

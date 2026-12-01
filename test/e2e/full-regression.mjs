@@ -256,7 +256,7 @@ async function groupA() {
       await page.waitForTimeout(500)
     })
     await t('A8 회전 90° → 크기 스왑', async () => {
-      await page.locator('svg[data-testid="Rotate90DegreesCwRoundedIcon"]').locator('xpath=ancestor::button[1]').click()
+      await page.getByRole('button', { name: '오른쪽으로 90° 회전' }).click()
       await page.getByText('90°', { exact: true }).waitFor({ timeout: 3000 })
       const [f] = await convert(page)
       const { w, h } = pngInfo(f.bytes)
@@ -280,13 +280,13 @@ async function groupA() {
       await page.waitForTimeout(500)
     })
     await t('A11 흰색→투명 (테두리 투명·중앙 유지)', async () => {
-      await pickSelect(page, '원본 배경', '흰색 → 투명')
+      await pickSelect(page, '원본 배경', '흰색을 투명으로')
       const [f] = await convert(page)
       assert(pngInfo(f.bytes).colorType === 6, 'RGBA 아님')
       const { tl, center } = await decodeInPage(page, f.bytes)
       assert(tl[3] === 0, `테두리 투명 아님 alpha=${tl[3]}`)
       assert(center[3] === 255 && center[0] > 150, `중앙 훼손: ${center}`)
-      await pickSelect(page, '흰색 → 투명', '원본 배경')
+      await pickSelect(page, '흰색을 투명으로', '원본 배경')
     })
     await t('A12 워터마크 합성 (결과가 원본 변환과 다름)', async () => {
       await pickTarget(page, 'JPEG')
@@ -318,7 +318,7 @@ async function groupA() {
       const [f] = await convert(page)
       const { w, h } = pngInfo(f.bytes)
       assert(w < 120 && h < 80, `축소 안 됨: ${w}×${h}`)
-      await page.locator('svg[data-testid="CloseRoundedIcon"]').locator('xpath=ancestor::button[1]').first().click() // 자르기 해제
+      await page.getByRole('button', { name: '자르기 해제' }).click()
       await page.waitForTimeout(500)
     })
     await t('A14 이미지 2장 → PDF 1개(2페이지)', async () => {
@@ -623,16 +623,17 @@ async function groupE() {
       const [f] = await convert(page)
       const { w, h } = pngInfo(f.bytes)
       assert(Math.abs(w - h) <= 1 && w > 10, `정사각 아님 ${w}×${h}`)
-      await page.locator('svg[data-testid="CloseRoundedIcon"]').locator('xpath=ancestor::button[1]').first().click()
+      await page.getByRole('button', { name: '자르기 해제' }).click()
     })
     await t('E8 스킨 변경 → 크롬 변수 교체·기억', async () => {
       await closeOverlays(page)
       await page.getByRole('menuitem', { name: '보기(V)' }).click()
       await page.getByText('스킨: 초록').click()
       const v = await page.evaluate(() => [getComputedStyle(document.documentElement).getPropertyValue('--k-frame').trim(), localStorage.getItem('fc.skin')])
-      assert(v[1] === 'green' && v[0] && v[0] !== '#a1abb9', `스킨 안 바뀜 ${v}`)
+      // 기본은 회색 크롬(#b8babc) — sh-classic 0.1.3
+      assert(v[1] === 'green' && v[0] && v[0] !== '#b8babc', `스킨 안 바뀜 ${v}`)
       await page.getByRole('menuitem', { name: '보기(V)' }).click()
-      await page.getByText('스킨: 파랑').click()
+      await page.getByText('스킨: 회색').click()
     })
   } finally {
     await app.close().catch(() => {})
@@ -702,11 +703,11 @@ async function groupF() {
       await page.waitForTimeout(1500)
       const src = await page.locator('img[alt="미리보기"]').getAttribute('src')
       const sb = await page
-        .getByText(/→ \d+×\d+px/)
+        .getByText(/출력 \d+×\d+px/)
         .first()
         .innerText()
       assert(src && src.startsWith('blob:'), '미리보기 없음')
-      assert(/→ 108×108px/.test(sb), `상태 줄 출력 크기가 결과와 다름: ${sb}`) // 80 + 2*14
+      assert(/출력 108×108px/.test(sb), `상태 줄 출력 크기가 결과와 다름: ${sb}`) // 80 + 2*14
       await page.keyboard.press('Control+Shift+f')
       await page.getByRole('button', { name: '모두 끄기' }).click()
       await dialogOk(page)

@@ -9,6 +9,7 @@ status: accepted
 ## 상태
 
 Accepted (v1.4.0). v1.1.0 의 TailAdmin 계열 MUI 테마(둥근 모서리·큰 여백·16px)를 대체한다.
+결정 1(토큰 값의 출처·돋움)·3(기본 파랑 크롬·스킨 출처)은 ADR-0009(v1.5.4, sh-design-system 0.1.3)로 바뀌었다. MUI 재스킨(결정 2)은 그대로.
 
 ## 맥락
 

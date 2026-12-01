@@ -75,7 +75,7 @@ export default function EffectsDialog({ value, onChange, onClose }: { value: Lay
         >
           스티커 프리셋
         </Button>
-        <Box sx={{ fontSize: font.xs, color: color.textSecondary }}>흰 외곽선 10px + 옅은 그림자 — AI 배경 제거와 함께 쓰세요. 투명 배경(PNG·WebP)에서 모양을 따라갑니다.</Box>
+        <Box sx={{ fontSize: font.xs, color: color.textSecondary }}>흰 외곽선 10px + 옅은 그림자. AI 배경 제거와 함께 쓰세요. 투명 배경(PNG·WebP)에서 모양을 따라갑니다.</Box>
       </Box>
       <ClassicTabs
         value={tab}
@@ -102,7 +102,7 @@ export default function EffectsDialog({ value, onChange, onClose }: { value: Lay
         {tab === 'shadow' && shadowRows('shadow', e.shadow)}
         {tab === 'overlay' && (
           <GroupBox title="색 덮기">
-            <Check label="사용 — 모양 전체를 한 색으로 (로고 단색화)" checked={e.overlay.enabled} onChange={(enabled) => onChange({ ...e, overlay: { ...e.overlay, enabled } })} />
+            <Check label="사용 (모양 전체를 한 색으로, 로고 단색화)" checked={e.overlay.enabled} onChange={(enabled) => onChange({ ...e, overlay: { ...e.overlay, enabled } })} />
             <SliderRow label="불투명도" value={Math.round(e.overlay.opacity * 100)} min={0} max={100} unit="%" onChange={(v) => onChange({ ...e, overlay: { ...e.overlay, opacity: v / 100 } })} />
             <Row label="색">
               <PaletteControl title="덮을 색" value={e.overlay.color} onChange={(c) => onChange({ ...e, overlay: { ...e.overlay, color: c } })} />

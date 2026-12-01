@@ -437,7 +437,7 @@ export default function AdjustDialog({
             </GroupBox>
             <GroupBox title="그라데이션 맵">
               <Check
-                label="사용 — 밝기에 따라 두 색 사이로 칠하기"
+                label="사용 (밝기에 따라 두 색 사이로 칠하기)"
                 checked={!!a.gradientMap}
                 onChange={(on) => set({ gradientMap: on ? { shadows: '#000000', highlights: '#ffffff', reversed: false } : null })}
               />

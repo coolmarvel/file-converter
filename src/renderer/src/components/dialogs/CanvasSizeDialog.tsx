@@ -12,7 +12,7 @@ const { color, size, space, surface } = ui
 const MODES: { key: CanvasSizeMode; label: string; hint: string }[] = [
   { key: 'absolute', label: '크기 지정', hint: '모든 결과를 같은 크기의 종이에 앉힙니다.' },
   { key: 'relative', label: '여백 추가', hint: '각 이미지에 가로·세로 픽셀을 더합니다 (음수면 잘라 냅니다).' },
-  { key: 'square', label: '정사각형', hint: '긴 변에 맞춰 정사각형으로 — 썸네일·아이콘용.' }
+  { key: 'square', label: '정사각형', hint: '긴 변에 맞춰 정사각형으로, 썸네일·아이콘용.' }
 ]
 
 /** 앵커 화살표 — 가운데 기준 방향 */
@@ -84,10 +84,10 @@ export default function CanvasSizeDialog({
       <GroupBox title="방식">
         {MODES.map((m) => (
           <Box key={m.key} component="label" sx={{ display: 'flex', alignItems: 'center', gap: `${space.sm}px` }}>
-            <input type="radio" name="canvas-mode" checked={o.mode === m.key} onChange={() => setMode(m.key)} style={{ margin: 0, accentColor: color.accent }} />
+            <input type="radio" name="canvas-mode" checked={o.mode === m.key} onChange={() => setMode(m.key)} style={{ margin: 0 }} />
             <b>{m.label}</b>
             <Box component="span" sx={{ color: color.textSecondary }}>
-              — {m.hint}
+              - {m.hint}
             </Box>
           </Box>
         ))}
@@ -155,7 +155,7 @@ export default function CanvasSizeDialog({
                 name="canvas-fill"
                 checked={current === m.key}
                 onChange={() => setO({ ...o, background: m.key === 'transparent' ? null : m.key === 'content' ? CONTENT_FILL : '#ffffff' })}
-                style={{ margin: 0, accentColor: color.accent }}
+                style={{ margin: 0 }}
               />
               <b>{m.label}</b>
               {m.key === 'color' && current === 'color' && <PaletteControl title="여백 색" value={o.background!} onChange={(c) => setO({ ...o, background: c })} />}

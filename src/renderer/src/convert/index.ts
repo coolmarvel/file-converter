@@ -185,7 +185,7 @@ export async function runConversion(files: AppFile[], opts: ConvertOptions): Pro
     return results
   }
 
-  throw new Error(`지원하지 않는 변환입니다: ${from} → ${to}`)
+  throw new Error(`지원하지 않는 변환입니다 (${from}에서 ${to}로).`)
 }
 
 function isImageKind(k: FileKind): boolean {

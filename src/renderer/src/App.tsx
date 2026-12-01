@@ -49,7 +49,7 @@ import { ACCEPT_ATTR } from './util/accept'
 import { dims } from './util/format'
 import { useHistory } from './hooks/useHistory'
 import { ui } from './theme'
-import { applySkin, loadSkin } from './styles/tokens'
+import { chooseSkin, loadSkin } from './styles/tokens'
 import { SKINS, SKIN_LABELS, SkinName } from './styles/skins'
 
 const { color, shadow } = ui
@@ -343,7 +343,7 @@ export default function App(): JSX.Element {
             srcKind = kind
             kind = 'png'
           } catch (e) {
-            setStatus({ kind: 'err', text: `${file.name}: ${FORMATS[kind].label} 해석 실패 — ${e instanceof Error ? e.message : String(e)}` })
+            setStatus({ kind: 'err', text: `${file.name}: ${FORMATS[kind].label} 해석 실패 - ${e instanceof Error ? e.message : String(e)}` })
             continue
           }
         }
@@ -730,7 +730,7 @@ export default function App(): JSX.Element {
       label: '도구(T)',
       items: [
         { label: '배경: 원본', onClick: () => setBg({ ...bg, mode: 'none' }), checked: bg.mode === 'none', disabled: !hasFiles },
-        { label: '배경: 흰색 → 투명', onClick: () => setBg({ ...bg, mode: 'white' }), checked: bg.mode === 'white', disabled: !alphaTarget },
+        { label: '배경: 흰색을 투명으로', onClick: () => setBg({ ...bg, mode: 'white' }), checked: bg.mode === 'white', disabled: !alphaTarget },
         { label: '배경: AI 배경 제거', onClick: () => setBg({ ...bg, mode: 'ai' }), checked: bg.mode === 'ai', disabled: !sourceIsImage },
         'sep',
         { label: '워터마크', onClick: () => setWm({ ...wm, enabled: !wm.enabled }), checked: wm.enabled, disabled: !hasFiles || target === 'svg' },
@@ -748,11 +748,11 @@ export default function App(): JSX.Element {
         { label: '화면에 맞춤', shortcut: 'Ctrl+0', onClick: () => previewRef.current?.fit(), disabled: !hasFiles },
         { label: '실제 크기', shortcut: 'Ctrl+1', onClick: () => previewRef.current?.actual(), disabled: !hasFiles },
         'sep',
-        // 크롬 스킨 13종 (sh-web-editor DEXT5 실측) — 구조는 같고 띠 색만 바뀐다
+        // 크롬 스킨 13종 (sh-design-system 스킨 테마, 기본 회색) — 구조는 같고 띠 색만 바뀐다
         ...(Object.keys(SKINS) as SkinName[]).map((name) => ({
           label: `스킨: ${SKIN_LABELS[name]}`,
           onClick: () => {
-            applySkin(name)
+            chooseSkin(name)
             setSkin(name)
           },
           checked: skin === name
@@ -853,7 +853,7 @@ export default function App(): JSX.Element {
   // ── 상태 줄 ──
   const outDims = frame ? (hasCrop(crop) ? { w: Math.round(crop.w * frame.w), h: Math.round(crop.h * frame.h) } : { w: frame.w, h: frame.h }) : null
   const panes: string[] = [`파일 ${files.length}개`]
-  if (activeDims && outDims) panes.push(`${dims(activeDims.width, activeDims.height)} → ${dims(outDims.w, outDims.h)}px`)
+  if (activeDims && outDims) panes.push(`원본 ${dims(activeDims.width, activeDims.height)} · 출력 ${dims(outDims.w, outDims.h)}px`)
   else if (outDims) panes.push(`${dims(outDims.w, outDims.h)}px`)
   if (dpi) panes.push(`${Math.round(dpi)}dpi`)
   if (frame && frame.pages > 1) panes.push(`${frame.page + 1}/${frame.pages}쪽`)

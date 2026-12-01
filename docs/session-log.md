@@ -1,7 +1,7 @@
 ---
 title: 세션 진행 로그
 created: 2026-07-07
-updated: 2026-11-27
+updated: 2026-12-01
 ---
 
 # 세션 진행 로그
@@ -10,6 +10,28 @@ updated: 2026-11-27
 > 새 세션은 이 파일부터 읽는다. 세션마다 최상단에 블록을 추가한다. 형식: 날짜 / 한 일 / 현재 상태 / 다음.
 
 ---
+
+## 2026-12-01 - sh-design-system 0.1.3 적용: 회색 크롬·맑은 고딕·두 색 아이콘 (v1.5.4)
+
+- **요청**: sh-design-system 을 쓰는 모든 앱에 0.1.3 계약을 적용(토큰 0.1.3, 회색 기본 크롬, 맑은 고딕 12px·10px 미만 금지·정수 px, 데스크톱 두 색 평면 아이콘 §7).
+  깨지거나 맞지 않는 곳은 앱에 맞게 고치고, 검증 뒤 커밋·푸시·인스톨러 전달까지 에이전트가 한다(사용자 지시). 자매 앱 SH Compositor 를 먼저 하고 같은 부품을 옮겼다.
+- **설치 산출물**: `sh-ds init --platform css,js --theme brand-compositor` → `design-tokens/`, `sh-ds.json`, `.claude/data/references/sh-classic/DESIGN.md`(베이스 원본) 커밋.
+  init 이 만든 루트 `DESIGN.md` 는 베이스 원본의 사본(다른 테마 값 `#2f6fed`·웹 문서 문장 포함)이라 그대로 두지 않고 **이 앱의 계약으로 다시 썼다**
+  (베이스 참조 + 이 앱 규칙). `docs/guides/ui.md` 는 구현 위치만 남기고 규칙은 DESIGN.md 로(ADR-0009).
+- **토큰·스킨**: `styles/tokens.ts` 가 `design-tokens/js/tokens.js` 를 import(값 복사 없음). 강조 `#336ef1`, UI 글꼴 맑은 고딕(돋움 삭제), 아이콘 팔레트 `icon.*`.
+  `skins.ts` 는 디자인 시스템 스킨 테마 값으로 다시 생성(`toolbarHairline`·`tabDivider` 추가), 기본 회색. 고른 표시(`fc.skin.chosen`) 없는 옛 `blue` 는 회색으로.
+- **부품**: 대화상자 탭 높이 24 고정·보통 굵기·비활성 상태 줄 면, 구분선 1px 단선, 스크롤바 12, 대화상자 제목 28·13px, 입력 hover 테두리 hover-edge,
+  체크박스·라디오 = 흰 상자 + 글자색 체크, 콤보 화살표 7×4 픽셀. 파일 목록 선택 행 accent 채움 + 흰 글자 → accent-subtle + 진한 글자(§4.7), 형식 배지 9px → **10px**,
+  행 제거 ✕ hover = danger 면. 미리보기 픽셀 그리드 켜짐 = 눌린 면(accent 글자색 대신). 변환 툴바 아래선 = toolbar-hairline. 타이틀바 창 버튼 hover = toolbar-face.
+- **아이콘**: `@mui/icons-material` 36종을 걷어내고 `components/icons.tsx`(SH Compositor 와 같은 파일)의 두 색 `Ico.*`·단색 `Glyph.*` 로. 빈 화면 폴더는 16 그림의 2배(32).
+  주 버튼 "변환 후 저장" 위 아이콘은 흰 단색 글리프(파란 면 위 두 색 그림은 묻힌다).
+- **문구(§10)**: 툴팁·안내·상태 줄의 em-dash·화살표를 쉼표·마침표·하이픈으로 — 배경 "흰색을 투명으로", 툴바 "PNG에서", 상태 줄 "원본 · 출력 크기", 타이틀바 "File Converter - 파일명" 등.
+- **E2E**: MUI 아이콘 `data-testid`(Rotate90DegreesCwRoundedIcon·CloseRoundedIcon) 대신 버튼 이름으로 누름, 배경 선택 문구, E8 스킨 검사 기준을 회색 크롬(`#b8babc`)으로.
+- **검사**: `test/design-system.test.ts` 8건(생성 파일과 값 일치, 회색 기본·옛 파랑 이전, 스킨 키, 맑은 고딕, 10px 이상 정수, hex 리터럴 없음, MUI 아이콘 없음).
+- 문서: DESIGN.md·ui.md·ADR-0009(ADR-0007 상태에 대체 표시)·CLAUDE.md. `.prettierignore` 에 sh-ds 생성 파일. 버전 1.5.3 → **1.5.4**.
+- **검증**: `npm run typecheck` 통과 · `npm test` **52 통과**(+8) · `npm run build` · `npm run format:check` 통과 · 실제 앱 E2E `test/e2e/full-regression.mjs`(Xvfb) **41/41**
+  (첫 실행은 F3 이 상태 줄 `→ 108×108px` 를 찾다 실패하고 F4~F6 이 그 여파로 실패 → 정규식을 `출력 108×108px` 로 고쳐 다시 41/41). 남은 Electron 프로세스 없음.
+  빈 화면·파일 2개·보정 대화상자 스크린샷으로 회색 크롬·두 색 아이콘·탭 확인.
 
 ## 2026-11-27 (2) — exe 파일 설명도 File Converter (v1.5.3)
 

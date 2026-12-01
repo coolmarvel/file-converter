@@ -1,50 +1,50 @@
 ---
-title: 클래식 UI 가이드 (디자인 계약)
+title: 클래식 UI 가이드
 created: 2026-09-21
-updated: 2026-09-21
+updated: 2026-12-01
 domain: ui
 ---
 
 # 클래식 UI 가이드
 
-v1.4.0 부터 화면은 자매 프로젝트 `~/sh-messenger`·`~/remote-assist`·`~/sh-web-editor` 와 같은 **클래식** 문법이다.
-결정 배경은 ADR-0007. 이 문서는 현재 계약과 코드 위치.
+v1.4.0 부터 화면은 자매 프로젝트(SH Compositor · sh-messenger · remote-assist · sh-web-editor)와 같은 **클래식** 문법이다.
+v1.5.4 부터 값과 규칙은 sh-design-system 0.1.3 (`sh-classic`, 테마 `brand-compositor`)을 따른다.
+**규칙(계약)은 루트 `DESIGN.md`**, 결정 배경은 ADR-0007·ADR-0009. 이 문서는 현재 구현과 코드 위치만 적는다.
 
-## 토큰 (SSOT: `src/renderer/src/styles/tokens.ts`)
+## 토큰 (`src/renderer/src/styles/tokens.ts`)
 
-| 묶음 | 핵심 값 |
-|---|---|
-| 글꼴 | 돋움 12px 본문 · 11px 보조 · 13/14px 제목 (`font.*`). 폰트 스무딩 건드리지 않음 |
-| 크기 | 컨트롤 24 · 작은 버튼 22 · 타이틀바 28 · 메뉴 바 22 · 툴바 30 · 옵션 바 34 · 상태 줄 22 · 목록 행 22 · 파일 행 34 · 사이드바 220 |
-| 간격 | 2·4·6·8·12·16 (`space.*`) |
-| 모양 | 반경 0 · 1px 테두리 · 그림자는 팝오버(2px 2px 4px)·대화상자(3px 3px 6px)만 |
-| 강조 | `color.accent #3b74f2` = 주 버튼(변환 후 저장)·선택 행·포커스 입력. 한 화면에 주 버튼 하나 |
-| 크롬 | `chrome.*` = CSS 변수(스킨이 교체). 호버 = `#2a8dd4` 1px 테두리 + 흰 면, 눌림 = pressed 면 + edge 테두리 |
-| 포커스 | 안쪽 1px 점선 (`base.css :focus-visible`, MUI `Mui-focusVisible`) |
-
-- `applyTokens()`(main.tsx)가 `--c-*`·`--size-*`·`--k-*`(크롬 스킨) 변수를 `:root` 에 쓴다.
-- MUI 재스킨: `theme.ts`. 컴포넌트 sx 에 색·크기 리터럴 금지 — 토큰만.
+- 값은 `design-tokens/js/tokens.js`(sh-ds 생성 파일, 직접 고치지 않음)에서 import 해서 `color`·`font`·`size`·`space`·`shadow`·`icon` 으로 묶는다.
+  앱 전용 값만 여기 둔다: `size.fileRow` 34 · `size.sidebar` 220 · `size.thumb` 26.
+- `applyTokens()`(main.tsx)가 `--c-*`·`--size-*`·`--k-*`(크롬 스킨) 변수를 `:root` 에 쓴다. `base.css` 의 스크롤바(`--size-scrollbar`)·체크박스(`--size-checkbox`)가 이 변수를 읽는다.
+- MUI 재스킨: `theme.ts`. 컴포넌트 sx 에 색·크기 리터럴 금지, 토큰만.
+- 회귀 검사: `test/design-system.test.ts` (토큰 = 생성 파일, 기본 스킨 회색, 맑은 고딕, 10px 이상 정수 글자, MUI 아이콘 없음).
 
 ## 스킨 (`styles/skins.ts`)
 
-sh-web-editor `src/styles/skins.css`(DEXT5 3.5 배포본 13개 스킨 실측)에서 생성한 표. 보기 → 스킨. 선택은 localStorage(`fc.skin`).
-값을 손으로 고치지 말고 skins.css 에서 다시 생성한다(생성 스크립트는 session-log 2026-09-21 참고).
+sh-design-system 의 스킨 테마(`dist/skin-*`) 값으로 만든 13종 표(회색 = brand-compositor 기본 크롬). 보기 → 스킨.
+기본은 회색(`DEFAULT_SKIN`). 메뉴에서 고르면 localStorage `fc.skin` + `fc.skin.chosen` 에 기억한다.
+v1.5.3 까지는 시작할 때마다 기본 파랑을 저장했으므로, 고른 표시 없이 남은 `blue` 는 기본값으로 보고 회색을 쓴다(`loadSkin`).
+
+## 아이콘 (`components/icons.tsx`)
+
+두 색 평면 아이콘 `Ico.*`(16 격자, `icon.*` 팔레트) + 단색 픽셀 글리프 `Glyph.*`(`currentColor`). SH Compositor 와 같은 파일이다.
+버튼 부품(`bar.tsx`, `theme.ts MuiIconButton`)은 아이콘 색을 덮지 않고 비활성일 때 `opacity: 0.35` 만 준다(`disabledIconSx`).
 
 ## 화면 골격 (`App.tsx`)
 
 ```
-TitleBar(28)   앱 마크 · 제목 — 파일명          ─ □ ✕      components/chrome/TitleBar.tsx (frame:false + win:* IPC)
+TitleBar(28)   앱 마크 · 제목 - 파일명          ─ □ ✕      components/chrome/TitleBar.tsx (frame:false + win:* IPC)
 MenuBar(22)    파일 편집 이미지 도구 보기 도움말            components/chrome/MenuBar.tsx (App 의 menus 배열)
 ConvertToolbar(30)  목록·열기 │ 실행취소 │ 대상 버튼 │ [변환 후 저장]
 OptionsBar(34) 대상별 옵션 — 넘치면 오른쪽 » 로 펼침
 [FileSidebar 220 │ Preview(뷰어 툴바 + 어두운 스테이지)]
-StatusBar(22)  메시지·진행 막대 │ 파일 수 │ 원본→출력 크기 │ dpi │ 쪽 │ 배율 │ 제작 크레딧
+StatusBar(22)  메시지·진행 막대 │ 파일 수 │ 원본·출력 크기 │ dpi │ 쪽 │ 배율 │ 제작 크레딧
 ```
 
 ## 부품 (`components/bar.tsx`, `components/dialogs/parts.tsx`)
 
 - `ToolButton`(평면 툴바 버튼), `ToggleChip`/`IconToggle`(베벨 토글, 켜지면 눌린 면), `IconBevel`, `SliderControl`(값 버튼 → 슬라이더 팝오버),
-  `PaletteControl`(정사각 10×2 팔레트 + 다른 색), `BarInput`, `Group`(글자 라벨), `GDivider`(음각 구분선), `Hint`.
+  `PaletteControl`(정사각 10×2 팔레트 + 다른 색), `BarInput`, `Group`(글자 라벨), `GDivider`(1px 단선 구분선), `Hint`.
 - 대화상자: `ClassicDialog`(제목 띠 끌어 옮기기 · Enter 확인 · Esc 취소), `GroupBox`(fieldset/legend), `Row`, `Check`, `SliderRow`, `Note`.
 - 대화상자 8종(이미지·캔버스 크기, 내보내기, 보정, 필터, 효과, 원근 보정, 정보)은 `React.lazy` — 열 때만 로드·마운트. 탭은 `dialogs/tabs.tsx` `ClassicTabs`.
 
